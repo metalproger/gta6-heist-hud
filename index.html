@@ -36,6 +36,7 @@
             sans: ['Inter', 'sans-serif'],
             display: ['Orbitron', 'sans-serif'],
             mono: ['JetBrains Mono', 'monospace']
+            
           }
         }
       }
@@ -98,53 +99,55 @@
       scrollbar-width: none;
     }
   </style>
-<style id="kadi-theme-v18">
-  :root {
-    --text-primary: #AF87FF;
-    --text-secondary: #87CEFA;
-    --text-muted: #87CEFA;
-  }
-  body, main, section, article, div, span, label, td, th, li {
-    color: #93C5FD;
-  }
-  h1, h2, h3, h4,
-  [class*="title"], [class*="Title"],
-  [class*="header"], [class*="Header"],
-  [class*="phase"], [class*="Phase"] {
-    color: #AF87FF !important;
-  }
-  p,
-  [class*="desc"], [class*="Desc"],
-  [class*="sub"], [class*="Sub"],
-  [class*="body"], [class*="Body"],
-  [class*="muted"], [class*="Muted"] {
-    color: #87CEFA !important;
-    font-size: 0.95rem !important;
-    line-height: 1.45 !important;
-  }
-  [class*="badge"], [class*="tag"], [class*="count"], [class*="progress"] {
-    color: #C4B5FD !important;
-  }
-  #bagSlotsGrid button {
-    background-color: #120E1F !important;
-    border-color: rgba(175, 135, 255, 0.35) !important;
-    color: #87CEFA !important;
-    opacity: 0.85;
-  }
-  #bagSlotsGrid button:hover {
-    border-color: #AF87FF !important;
-    color: #AF87FF !important;
-    opacity: 1;
-  }
-  #bagSlotsGrid button.slot-filled {
-    background-color: #9D00FF !important;
-    border-color: #AF87FF !important;
-    color: #87CEFA !important;
-    font-weight: 700 !important;
-    opacity: 1;
-    box-shadow: 0 0 8px rgba(157, 0, 255, 0.55) !important;
-  }
-</style>
+  <style id="kadi-theme-v18">
+    :root {
+      --text-primary: #AF87FF;
+      --text-secondary: #87CEFA;
+      --text-muted: #87CEFA;
+    }
+    body, main, section, article, div, span, label, td, th, li {
+      color: #93C5FD;
+    }
+    h1, h2, h3, h4,
+    [class*="title"], [class*="Title"],
+    [class*="header"], [class*="Header"],
+    [class*="phase"], [class*="Phase"] {
+      color: #AF87FF !important;
+    }
+    p,
+    [class*="desc"], [class*="Desc"],
+    [class*="sub"], [class*="Sub"],
+    [class*="body"], [class*="Body"],
+    [class*="muted"], [class*="Muted"] {
+      color: #87CEFA !important;
+      font-size: 0.95rem !important;
+      line-height: 1.45 !important;
+    }
+    [class*="badge"], [class*="tag"], [class*="count"], [class*="progress"] {
+      color: #C4B5FD !important;
+    }
+    #bagSlotsGrid button {
+      background-color: #140f24 !important;
+      border-color: rgba(175, 135, 255, 0.45) !important;
+      color: #87CEFA !important;
+      font-size: 0.75rem !important;
+      line-height: 1 !important;
+      opacity: 1 !important;
+    }
+    #bagSlotsGrid button:hover {
+      background-color: rgba(157, 0, 255, 0.22) !important;
+      border-color: #AF87FF !important;
+      color: #AF87FF !important;
+    }
+    #bagSlotsGrid button.slot-filled {
+      background-color: #9D00FF !important;
+      border-color: #AF87FF !important;
+      color: #87CEFA !important;
+      font-weight: 700 !important;
+      opacity: 1 !important;
+      box-shadow: 0 0 8px rgba(157, 0, 255, 0.55) !important;
+    }
+  </style>
 </head>
 <body class="bg-oled text-silverText font-sans antialiased min-h-screen selection:bg-cyberPurple selection:text-white pb-20">
 
@@ -297,7 +300,7 @@
 
           <!-- Interactive 20-Slot Grid -->
           <div class="bg-oled/85 border border-borderDim rounded-xl p-3.5">
-            <div id="bagSlotsGrid" class="grid grid-cols-10 sm:grid-cols-20 gap-1.5" style="grid-template-columns: repeat(10, minmax(0, 1fr));"></div>
+            <div id="bagSlotsGrid" class="grid grid-cols-10 gap-1.5" style="grid-template-columns: repeat(10, minmax(0, 1fr));"></div>
 
             <!-- Legend & Quick Controls -->
             <div class="flex flex-wrap items-center justify-between gap-2 mt-3 pt-2.5 border-t border-borderDim/70">
@@ -893,7 +896,7 @@
       bagsFilled: 0,
       timerSeconds: 0,
       timerRunning: false,
-      toiletSeconds: 360, // Default 6 minutes (4-9 min window)
+      toiletSeconds: 360,
       toiletRunning: false
     };
 
@@ -970,31 +973,12 @@
           renderBagSlots();
         };
 
-        let slotClass = 'h-6 sm:h-7 rounded-md font-mono text-[10px] flex items-center justify-center transition-all duration-150 border ';
-        if (isFilled) { slotBtn.classList.add('slot-filled');
-          if (isJasonSlot) {
-            slotClass += 'bg-cyberPurple border-lightPurple text-white font-bold shadow-[0_0_8px_rgba(157,0,255,0.65)]';
-          } else if (isLuciaSlot) {
-            slotClass += 'bg-pink-600 border-pink-300 text-white font-bold shadow-[0_0_8px_rgba(236,72,153,0.6)]';
-          } else if (isSuvSlot) {
-            slotClass += 'bg-emerald-600 border-emerald-300 text-white font-bold shadow-[0_0_8px_rgba(16,185,129,0.55)]';
-          } else {
-            slotClass += 'bg-skyAccent border-white text-oled font-bold shadow-[0_0_8px_rgba(135,206,250,0.55)]';
-          }
-        } else {
-          if (isJasonSlot) {
-            slotClass += 'bg-surface border-cyberPurple/40 text-lightPurple/60 hover:border-lightPurple';
-          } else if (isLuciaSlot) {
-            slotClass += 'bg-surface border-pink-500/35 text-pink-300/60 hover:border-pink-400';
-          } else if (isSuvSlot) {
-            slotClass += 'bg-surface border-emerald-500/30 text-emerald-400/50 hover:border-emerald-400';
-          } else {
-            slotClass += 'bg-surface border-borderDim text-mutedText/50 hover:border-skyAccent/60';
-          }
-        }
-
+        const slotClass = 'h-6 sm:h-7 rounded-md font-mono text-[10px] flex items-center justify-center transition-all duration-150 border';
         slotBtn.textContent = i;
         slotBtn.className = slotClass;
+        if (isFilled) {
+          slotBtn.classList.add('slot-filled');
+        }
         grid.appendChild(slotBtn);
       }
     }
@@ -1474,11 +1458,9 @@
         canvas.height = 512;
         const ctx = canvas.getContext('2d');
 
-        // OLED Black Background (Maskierbar ohne abgerundete Ecken aussen)
         ctx.fillStyle = '#000000';
         ctx.fillRect(0, 0, 512, 512);
 
-        // Subtle Radial Cyber Purple Glow
         const radGrad = ctx.createRadialGradient(256, 256, 30, 256, 256, 240);
         radGrad.addColorStop(0, 'rgba(157, 0, 255, 0.32)');
         radGrad.addColorStop(0.65, 'rgba(11, 11, 16, 0.92)');
@@ -1486,21 +1468,18 @@
         ctx.fillStyle = radGrad;
         ctx.fillRect(0, 0, 512, 512);
 
-        // Vault Frame Border
         ctx.strokeStyle = '#9D00FF';
         ctx.lineWidth = 14;
         ctx.beginPath();
         ctx.roundRect(44, 44, 424, 424, 84);
         ctx.stroke();
 
-        // Outer Sky-Blue Vault Ring
         ctx.strokeStyle = '#87CEFA';
         ctx.lineWidth = 18;
         ctx.beginPath();
         ctx.arc(256, 238, 116, 0, Math.PI * 2);
         ctx.stroke();
 
-        // Vault Spokes
         ctx.lineCap = 'round';
         ctx.lineWidth = 16;
         const angles = [0, Math.PI / 2, Math.PI, (3 * Math.PI) / 2];
@@ -1511,7 +1490,6 @@
           ctx.stroke();
         });
 
-        // Inner Light-Purple Vault Hub
         ctx.fillStyle = 'rgba(157, 0, 255, 0.35)';
         ctx.strokeStyle = '#AF87FF';
         ctx.lineWidth = 14;
@@ -1520,7 +1498,6 @@
         ctx.fill();
         ctx.stroke();
 
-        // Crisp HUD Label "VI OPS"
         ctx.fillStyle = '#E2E8F0';
         ctx.font = 'bold 42px monospace';
         ctx.textAlign = 'center';
@@ -1540,7 +1517,6 @@
         if (appleLink) appleLink.href = pngIconUrl;
       }
 
-      // Dynamic Web App Manifest via Blob URL
       const startUrl = window.location.protocol === 'file:' ? './gta6_heist_checklist.html' : window.location.href;
       const manifestObj = {
         name: 'GTA 6 Heist HUD',
@@ -1570,45 +1546,12 @@
         console.warn('Manifest-Injektion übersprungen:', e);
       }
 
-      // Register Inline Service Worker when served over HTTP/HTTPS (e.g., localhost:8080)
       if ('serviceWorker' in navigator && (window.location.protocol === 'http:' || window.location.protocol === 'https:')) {
-        const swCode = `
-          const CACHE_NAME = 'gta6-heist-hud-v4';
-          self.addEventListener('install', (event) => {
-            self.skipWaiting();
-            event.waitUntil(
-              caches.open(CACHE_NAME).then((cache) => cache.addAll(['./', location.href]).catch(() => {}))
-            );
-          });
-          self.addEventListener('activate', (event) => {
-            event.waitUntil(self.clients.claim());
-          });
-          self.addEventListener('fetch', (event) => {
-            if (event.request.method !== 'GET') return;
-            event.respondWith(
-              caches.match(event.request).then((cached) => {
-                const fetchPromise = fetch(event.request).then((networkResponse) => {
-                  if (networkResponse && networkResponse.status === 200) {
-                    const copy = networkResponse.clone();
-                    caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
-                  }
-                  return networkResponse;
-                }).catch(() => cached);
-                return cached || fetchPromise;
-              })
-            );
-          });
-        `;
         try {
-          const swBlob = new Blob([swCode], { type: 'application/javascript' });
-          const swUrl = URL.createObjectURL(swBlob);
           navigator.serviceWorker.register("./sw.js").catch(() => {});
-        } catch (e) {
-          // Fallback if browser restricts blob Service Workers
-        }
+        } catch (e) {}
       }
 
-      // Listen for native Android Chrome/Brave install prompt
       window.addEventListener('beforeinstallprompt', (e) => {
         e.preventDefault();
         deferredInstallPrompt = e;
@@ -1623,7 +1566,6 @@
         showToast('GTA 6 Heist HUD als Vollbild-App installiert!');
       });
 
-      // Re-acquire Wake Lock if page becomes visible again
       document.addEventListener('visibilitychange', () => {
         if (document.visibilityState === 'visible' && wakeLockSentinel !== null) {
           requestWakeLock();
@@ -1705,7 +1647,6 @@
       modal.classList.remove('flex');
     }
 
-    // Screen Wake Lock Toggle (keeps smartphone display awake during heist/toilet-tech)
     async function requestWakeLock() {
       if (!('wakeLock' in navigator)) {
         showToast('Wake Lock wird von diesem Browser nicht unterstützt');
