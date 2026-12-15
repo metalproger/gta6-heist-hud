@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <title>GTA 6 Bankraub-Zentrale & Checkliste</title>
-  <link rel="manifest" href="/gta6-heist-hud/manifest.json" />
+  <link rel="manifest" href="./manifest.json" />
   <style>
     :root {
       --bg: #000000;
@@ -1199,7 +1199,7 @@
     // Static Service Worker Registration
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", () => {
-        navigator.serviceWorker.register("/gta6-heist-hud/sw.js").catch(() => {});
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
       });
     }
 

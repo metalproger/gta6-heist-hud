@@ -1,8 +1,9 @@
-const CACHE_NAME = 'gta6-ops-v4';
+const CACHE_NAME = 'gta6-ops-v9';
 const ASSETS = [
-  '/gta6-heist-hud/',
-  '/gta6-heist-hud/index.html',
-  '/gta6-heist-hud/manifest.json'
+  './',
+  './index.html',
+  './manifest.json',
+  './icon.png'
 ];
 
 self.addEventListener('install', (e) => {
@@ -13,11 +14,15 @@ self.addEventListener('install', (e) => {
 });
 
 self.addEventListener('activate', (e) => {
-  e.waitUntil(self.clients.claim());
+  e.waitUntil(
+    caches.keys().then((keys) =>
+      Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))
+    ).then(() => self.clients.claim())
+  );
 });
 
 self.addEventListener('fetch', (e) => {
   e.respondWith(
-    caches.match(e.request).then((res) => res || fetch(e.request))
+    fetch(e.request).catch(() => caches.match(e.request))
   );
 });
