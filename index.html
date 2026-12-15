@@ -98,7 +98,7 @@
       scrollbar-width: none;
     }
   </style>
-<style id="kadi-theme-v17">
+<style id="kadi-theme-v18">
   :root {
     --text-primary: #AF87FF;
     --text-secondary: #87CEFA;
@@ -124,6 +124,25 @@
   }
   [class*="badge"], [class*="tag"], [class*="count"], [class*="progress"] {
     color: #C4B5FD !important;
+  }
+  #bagSlotsGrid button {
+    background-color: #120E1F !important;
+    border-color: rgba(175, 135, 255, 0.35) !important;
+    color: #87CEFA !important;
+    opacity: 0.85;
+  }
+  #bagSlotsGrid button:hover {
+    border-color: #AF87FF !important;
+    color: #AF87FF !important;
+    opacity: 1;
+  }
+  #bagSlotsGrid button.slot-filled {
+    background-color: #9D00FF !important;
+    border-color: #AF87FF !important;
+    color: #87CEFA !important;
+    font-weight: 700 !important;
+    opacity: 1;
+    box-shadow: 0 0 8px rgba(157, 0, 255, 0.55) !important;
   }
 </style>
 </head>
@@ -952,7 +971,7 @@
         };
 
         let slotClass = 'h-6 sm:h-7 rounded-md font-mono text-[10px] flex items-center justify-center transition-all duration-150 border ';
-        if (isFilled) {
+        if (isFilled) { slotBtn.classList.add('slot-filled');
           if (isJasonSlot) {
             slotClass += 'bg-cyberPurple border-lightPurple text-white font-bold shadow-[0_0_8px_rgba(157,0,255,0.65)]';
           } else if (isLuciaSlot) {
