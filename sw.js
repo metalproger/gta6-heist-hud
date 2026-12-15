@@ -1,9 +1,10 @@
-const CACHE_NAME = 'gta6-ops-v10';
+const CACHE_NAME = 'gta6-ops-v12';
 const ASSETS = [
   './',
   './index.html',
   './manifest.json',
-  './icon.png'
+  './icon.png',
+  './icon-192.png'
 ];
 
 self.addEventListener('install', (e) => {
