@@ -1,16 +1,22 @@
 {
   "name": "GTA 6 Bankraub-Zentrale",
   "short_name": "GTA6 OPS",
-  "id": "./",
-  "start_url": "./index.html",
-  "scope": "./",
+  "id": "/gta6-heist-hud/",
+  "start_url": "/gta6-heist-hud/index.html",
+  "scope": "/gta6-heist-hud/",
   "display": "standalone",
   "orientation": "portrait",
   "background_color": "#000000",
   "theme_color": "#9d00ff",
   "icons": [
     {
-      "src": "./icon.png",
+      "src": "/gta6-heist-hud/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/gta6-heist-hud/icon.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
