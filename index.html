@@ -98,13 +98,32 @@
       scrollbar-width: none;
     }
   </style>
-<style id="kadi-sky-v2">
-  p, [class*="desc"], [class*="Desc"], [class*="sub"], [class*="Sub"],
-  [class*="body"], [class*="text-muted"], [class*="muted"],
-  .card p, .phase p, .step p, .item p, main p {
+<style id="kadi-theme-v17">
+  :root {
+    --text-primary: #AF87FF;
+    --text-secondary: #87CEFA;
+    --text-muted: #87CEFA;
+  }
+  body, main, section, article, div, span, label, td, th, li {
+    color: #93C5FD;
+  }
+  h1, h2, h3, h4,
+  [class*="title"], [class*="Title"],
+  [class*="header"], [class*="Header"],
+  [class*="phase"], [class*="Phase"] {
+    color: #AF87FF !important;
+  }
+  p,
+  [class*="desc"], [class*="Desc"],
+  [class*="sub"], [class*="Sub"],
+  [class*="body"], [class*="Body"],
+  [class*="muted"], [class*="Muted"] {
     color: #87CEFA !important;
     font-size: 0.95rem !important;
     line-height: 1.45 !important;
+  }
+  [class*="badge"], [class*="tag"], [class*="count"], [class*="progress"] {
+    color: #C4B5FD !important;
   }
 </style>
 </head>
