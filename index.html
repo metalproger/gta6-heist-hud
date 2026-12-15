@@ -98,55 +98,86 @@
       scrollbar-width: none;
     }
   </style>
-  <style id="kadi-theme-v18">
-    :root {
-      --text-primary: #AF87FF;
-      --text-secondary: #87CEFA;
-      --text-muted: #87CEFA;
-    }
-    body, main, section, article, div, span, label, td, th, li {
-      color: #93C5FD;
-    }
-    h1, h2, h3, h4,
-    [class*="title"], [class*="Title"],
-    [class*="header"], [class*="Header"],
-    [class*="phase"], [class*="Phase"] {
-      color: #AF87FF !important;
-    }
-    p,
-    [class*="desc"], [class*="Desc"],
-    [class*="sub"], [class*="Sub"],
-    [class*="body"], [class*="Body"],
-    [class*="muted"], [class*="Muted"] {
-      color: #87CEFA !important;
-      font-size: 0.95rem !important;
-      line-height: 1.45 !important;
-    }
-    [class*="badge"], [class*="tag"], [class*="count"], [class*="progress"] {
-      color: #C4B5FD !important;
-    }
-    #bagSlotsGrid button {
-      background-color: #140f24 !important;
-      border-color: rgba(175, 135, 255, 0.45) !important;
-      color: #87CEFA !important;
-      font-size: 0.75rem !important;
-      line-height: 1 !important;
-      opacity: 1 !important;
-    }
-    #bagSlotsGrid button:hover {
-      background-color: rgba(157, 0, 255, 0.22) !important;
-      border-color: #AF87FF !important;
-      color: #AF87FF !important;
-    }
-    #bagSlotsGrid button.slot-filled {
-      background-color: #9D00FF !important;
-      border-color: #AF87FF !important;
-      color: #87CEFA !important;
-      font-weight: 700 !important;
-      opacity: 1 !important;
-      box-shadow: 0 0 8px rgba(157, 0, 255, 0.55) !important;
-    }
-  </style>
+  <style id="kadi-theme-v19">
+  :root {
+    --text-primary: #AF87FF;
+    --text-secondary: #87CEFA;
+    --text-muted: #87CEFA;
+  }
+  body, main, section, article, div, span, label, td, th, li {
+    color: #93C5FD;
+  }
+  h1, h2, h3, h4,
+  [class*="title"], [class*="Title"],
+  [class*="header"], [class*="Header"],
+  [class*="phase"], [class*="Phase"] {
+    color: #AF87FF !important;
+  }
+  p,
+  [class*="desc"], [class*="Desc"],
+  [class*="sub"], [class*="Sub"],
+  [class*="body"], [class*="Body"],
+  [class*="muted"], [class*="Muted"] {
+    color: #87CEFA !important;
+    font-size: 0.82rem !important;
+    line-height: 1.38 !important;
+  }
+  .task-note {
+    font-size: 0.78rem !important;
+    line-height: 1.35 !important;
+    color: #87CEFA !important;
+  }
+  .task-card.completed,
+  .task-card.completed * {
+    color: #6E7687 !important;
+    border-color: rgba(110, 118, 135, 0.25) !important;
+    box-shadow: none !important;
+  }
+  .task-card.completed .task-checkbox {
+    background-color: #3A3F4B !important;
+    border-color: #6E7687 !important;
+  }
+  .task-card.completed .task-title {
+    text-decoration: line-through;
+    text-decoration-color: rgba(110, 118, 135, 0.65);
+  }
+  section ul li.bg-oled\/80 > div.flex.justify-between > span:first-child {
+    color: #AF87FF !important;
+    font-size: 0.96rem !important;
+    font-weight: 700 !important;
+    line-height: 1.3 !important;
+  }
+  section ul li.bg-oled\/80 > p {
+    color: #87CEFA !important;
+    font-size: 0.78rem !important;
+    line-height: 1.35 !important;
+    margin-top: 0.25rem !important;
+  }
+  [class*="badge"], [class*="tag"], [class*="count"], [class*="progress"] {
+    color: #C4B5FD !important;
+  }
+  #bagSlotsGrid button {
+    background-color: #140f24 !important;
+    border-color: rgba(175, 135, 255, 0.45) !important;
+    color: #87CEFA !important;
+    font-size: 0.75rem !important;
+    line-height: 1 !important;
+    opacity: 1 !important;
+  }
+  #bagSlotsGrid button:hover {
+    background-color: rgba(157, 0, 255, 0.22) !important;
+    border-color: #AF87FF !important;
+    color: #AF87FF !important;
+  }
+  #bagSlotsGrid button.slot-filled {
+    background-color: #9D00FF !important;
+    border-color: #AF87FF !important;
+    color: #87CEFA !important;
+    font-weight: 700 !important;
+    opacity: 1 !important;
+    box-shadow: 0 0 8px rgba(157, 0, 255, 0.55) !important;
+  }
+</style>
 </head>
 <body class="bg-oled text-silverText font-sans antialiased min-h-screen selection:bg-cyberPurple selection:text-white pb-20">
 
