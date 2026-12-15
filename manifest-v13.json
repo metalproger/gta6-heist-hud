@@ -1,0 +1,25 @@
+{
+  "name": "GTA 6 Bankraub-Zentrale",
+  "short_name": "GTA6 OPS",
+  "id": "./?v=13",
+  "start_url": "./index.html?v=13",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#000000",
+  "theme_color": "#9d00ff",
+  "icons": [
+    {
+      "src": "./vault-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./vault-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

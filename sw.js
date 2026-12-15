@@ -1,16 +1,14 @@
-const CACHE_NAME = 'gta6-ops-v12';
+const CACHE_NAME = 'gta6-ops-v13';
 const ASSETS = [
   './',
   './index.html',
-  './manifest.json',
-  './icon.png',
-  './icon-192.png'
+  './manifest-v13.json',
+  './vault-512.png',
+  './vault-192.png'
 ];
 
 self.addEventListener('install', (e) => {
-  e.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(ASSETS))
-  );
+  e.waitUntil(caches.open(CACHE_NAME).then((c) => c.addAll(ASSETS)));
   self.skipWaiting();
 });
 
@@ -23,7 +21,5 @@ self.addEventListener('activate', (e) => {
 });
 
 self.addEventListener('fetch', (e) => {
-  e.respondWith(
-    fetch(e.request).catch(() => caches.match(e.request))
-  );
+  e.respondWith(fetch(e.request).catch(() => caches.match(e.request)));
 });
